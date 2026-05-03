@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .card {
+    @apply bg-white/80 backdrop-blur-sm border border-white/50 shadow-xl rounded-3xl p-6;
+  }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;600;700&family=Cairo:wght@300;400;600;700&display=swap');
+
+html {
+  font-family: 'Almarai', 'Cairo', sans-serif;
+  direction: rtl;
+}
+
+body {
+  @apply bg-gradient-to-br from-blue-50 via-sky-50 to-indigo-100;
+}

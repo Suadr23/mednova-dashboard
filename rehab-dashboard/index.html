@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VR Rehab Dashboard</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary-green': '#0A6B53',
+            'card-blue': '#C1E2EC',
+            'border-blue': '#71B5CF',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="font-['Cairo'] bg-white min-h-screen p-8">
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    const dashboardData = {
+      vitals: { heartRate: 78, breathing: 16 },
+      sessionEngagement: 88,
+      satisfaction: 4,
+      engagementChart: [
+        { time: "1am", value: 15 },
+        { time: "3am", value: 25 },
+        { time: "5am", value: 32 },
+        { time: "7pm", value: 38 }
+      ],
+      painAnxietyChart: [
+        { session: "ج1", pain: 7, anxiety: 5 },
+        { session: "ج2", pain: 5, anxiety: 4 },
+        { session: "ج3", pain: 4, anxiety: 3 },
+        { session: "ج4", pain: 3, anxiety: 2 },
+        { session: "ج5", pain: 2, anxiety: 1 }
+      ]
+    };
+
+    function Header() {
+      return <div className="bg-[#0A6B53] text-white p-6 text-center rounded-3xl shadow-2xl mb-6 text-xl font-bold">
+        غرفة التحكم الذكية: مراقبة الجلسة اللحظية - المريض: أحمد
+      </div>;
+    }
+
+    function PatientVitals() {
+      return (
+        <div className="bg-[#C1E2EC] border border-[#71B5CF] rounded-3xl p-6 shadow-lg">
+          <h3 className="text-xl font-bold mb-4 text-gray-800">مستوى الراحة و العافية المبدئي</h3>
+          <div className="space-y-2 mb-4">
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 bg-red-400 rounded-full flex items-center justify-center font-bold text-white text-sm">1</div>
+              <span>🦊</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 bg-orange-400 rounded-full flex items-center justify-center font-bold text-white text-sm">2</div>
+              <span>🫁</span>
+            </div>
+          </div>
+          <div className="space-y-3">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 bg-red-400 rounded-lg flex items-center justify-center text-white font-bold text-sm">♥</div>
+              <span className="text-2xl font-bold">نبض القلب {dashboardData.vitals.heartRate}</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 bg-blue-400 rounded-lg flex items-center justify-center text-white font-bold text-sm">☰</div>
+              <span className="text-2xl font-bold">التنفس {dashboardData.vitals.breathing}</span>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function TherapistNotes() {
+      const [faceDetection, setFaceDetection] = useState(true);
+      return (
+        <div className="bg-[#C1E2EC] border border-[#71B5CF] rounded-3xl p-6 shadow-lg mt-6">
+          <h3 className="text-xl font-bold mb-4 text-gray-800">ملاحظات المعالج</h3>
+          <p className="text-gray-700 mb-4 leading-relaxed">
+            محمد أظهر تحكماً ممتازاً في التنفس واستجابة عالية للتدريب الحركي
+          </p>
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 bg-gray-400 rounded-lg flex items-center justify-center text-lg">👨‍⚕️</div>
+            <label className="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" checked={faceDetection} onChange={e => setFaceDetection(e.target.checked)} className="w-5 h-5 rounded" />
+              <span className="text-sm font-medium text-gray-800">تفعيل الكشف عبر تعابير الوجه</span>
+            </label>
+          </div>
+        </div>
+      );
+    }
+
+    function SessionTimer({ time }) {
+      return (
+        <div className="bg-[#C1E2EC] border border-[#71B5CF] rounded-3xl p-6 shadow-lg">
+          <h3 className="text-xl font-bold mb-6 text-gray-800">مدة الجلسة</h3>
+          <div className="text-4xl font-bold text-[#0A6B53] text-center mb-6">{time}</div>
+          <div className="flex justify-center gap-4">
+            <div className="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center text-xl">🚀</div>
+            <div className="w-12 h-12 bg-yellow-300 rounded-full flex items-center justify-center text-xl">⭐</div>
+          </div>
+        </div>
+      );
+    }
+
+    function VREnvironment() {
+      return (
+        <div className="bg-[#C1E2EC] border border-[#71B5CF] rounded-3xl p-6 shadow-lg mt-6">
+          <h3 className="text-xl font-bold mb-4 text-gray-800">نوع السيناريو VR المستخدم</h3>
+          <div className="text-2xl font-bold text-[#0A6B53] mb-6">"جبال جبل شمس"</div>
+          <div className="w-full h-32 bg-gradient-to-l from-green-200 to-blue-200 rounded-2xl flex items-center justify-center text-4xl">🧒🏔️</div>
+        </div>
+      );
+    }
+
+    function EngagementChart() {
+      const data = dashboardData.engagementChart;
+      return (
+        <div className="bg-[#C1E2EC] border border-[#71B5CF] rounded-3xl p-6 shadow-lg mt-6">
+          <h3 className="text-xl font-bold mb-4 text-gray-800">مستوى التفاعل العام</h3>
+          <svg viewBox="0 0 400 250" className="w-full h-[250px]">
+            <rect x="50" y="200" width="30" height="-160" fill="#0A6B53" rx="3"/>
+            <rect x="100" y="200" width="30" height="-120" fill="#0A6B53" rx="3"/>
+            <rect x="150" y="200" width="30" height="-90" fill="#0A6B53" rx="3"/>
+            <rect x="200" y="200" width="30" height="-75" fill="#0A6B53" rx="3"/>
+            <text x="70" y="220" fontSize="12" fill="gray">1am</text>
+            <text x="120" y="220" fontSize="12" fill="gray">3am</text>
+            <text x="170" y="220" fontSize="12" fill="gray">5am</text>
+            <text x="220" y="220" fontSize="12" fill="gray">7pm</text>
+          </svg>
+          <div className="flex justify-start mt-4">
+            <div className="w-8 h-8 bg-yellow-400 rounded-lg flex items-center justify-center text-lg">🐝</div>
+          </div>
+        </div>
+      );
+    }
+
+    function BreakCounter() {
+      return (
+        <div className="bg-[#C1E2EC] border border-[#71B5CF] rounded-3xl p-6 shadow-lg">
+          <h3 className="text-xl font-bold mb-6 text-gray-800">عدة التوقف</h3>
+          <div className="text-4xl font-bold text-gray-800 text-center mb-6">1</div>
+          <div className="flex justify-center">
+            <div className="w-16 h-16 bg-orange-400 rounded-2xl flex items-center justify-center text-2xl">😴</div>
+          </div>
+        </div>
+      );
+    }
+
+    function SessionFeedback() {
+      return (
+        <div className="bg-[#C1E2EC] border border-[#71B5CF] rounded-3xl p-6 shadow-lg mt-6">
+          <h3 className="text-xl font-bold mb-4 text-gray-800">مقارنة الألم والقلق</h3>
+          <p className="text-sm text-gray-600 mb-4">متابعة الشعور (الألم والقلق) آخر 5 جلسات</p>
+          <svg viewBox="0 0 400 200" className="w-full h-[200px] mb-6">
+            <polyline points="50,150 100,120 150,90 200,60 250,50 300,30" stroke="#ef4444" strokeWidth="3" fill="none" />
+            <polyline points="50,140 100,110 150,80 200,70 250,60 300,40" stroke="#3b82f6" strokeWidth="3" fill="none" />
+            <text x="60" y="170" fontSize="12" fill="gray">ج1</text>
+            <text x="110" y="170" fontSize="12" fill="gray">ج2</text>
+            <text x="160" y="170" fontSize="12" fill="gray">ج3</text>
+            <text x="210" y="170" fontSize="12" fill="gray">ج4</text>
+            <text x="260" y="170" fontSize="12" fill="gray">ج5</text>
+          </svg>
+          <div className="space-y-2">
+            <div className="flex justify-between">
+              <span>رضا المريض عن الجلسة:</span>
+              <div className="flex gap-1">
+                <span className="text-xl text-yellow-400">⭐</span>
+                <span className="text-xl text-yellow-400">⭐</span>
+                <span className="text-xl text-yellow-400">⭐</span>
+                <span className="text-xl text-yellow-400">⭐</span>
+                <span className="text-xl text-gray-300">⭐</span>
+              </div>
+            </div>
+            <div className="flex justify-between">
+              <span>مستوى التفاعل الإجمالي للجلسة الحالية:</span>
+              <span className="font-bold text-[#0A6B53]">88%</span>
+            </div>
+          </div>
+          <div className="flex gap-2 mt-4">
+            <div className="w-10 h-10 bg-yellow-400 rounded-lg flex items-center justify-center">☀️</div>
+            <div className="w-10 h-10 bg-blue-400 rounded-lg flex items-center justify-center">🌈</div>
+          </div>
+        </div>
+      );
+    }
+
+    function RoomUsage() {
+      const [reasons, setReasons] = useState({
+        painRelief: true,
+        rehab1: false,
+        rehab2: false
+      });
+
+      const toggleReason = (key) => setReasons(prev => ({ ...prev, [key]: !prev[key] }));
+
+      return (
+        <div className="bg-[#C1E2EC] border border-[#71B5CF] rounded-3xl p-6 shadow-lg mt-6">
+          <h3 className="text-xl font-bold mb-6 text-gray-800">سبب استخدام الغرفة</h3>
+          <div className="space-y-3">
+            <label className="flex items-center gap-3 cursor-pointer">
+              <input type="checkbox" checked={reasons.painRelief} onChange={() => toggleReason('painRelief')} className="w-5 h-5 rounded" />
+              <span className="text-gray-800">تخفيف الألم</span>
+            </label>
+            <label className="flex items-center gap-3 cursor-pointer">
+              <input type="checkbox" checked={reasons.rehab1} onChange={() => toggleReason('rehab1')} className="w-5 h-5 rounded" />
+              <span className="text-gray-800">تأهيل</span>
+            </label>
+            <label className="flex items-center gap-3 cursor-pointer">
+              <input type="checkbox" checked={reasons.rehab2} onChange={() => toggleReason('rehab2')} className="w-5 h-5 rounded" />
+              <span className="text-gray-800">تأهيل</span>
+            </label>
+          </div>
+          <div className="flex justify-center mt-6">
+            <div className="w-16 h-16 bg-green-400 rounded-2xl flex items-center justify-center text-xl">🧒</div>
+          </div>
+        </div>
+      );
+    }
+
+    function App() {
+      const [sessionTime, setSessionTime] = useState('00:22:15');
+      
+      useEffect(() => {
+        const interval = setInterval(() => {
+          setSessionTime(prev => {
+            const [h, m, s] = prev.split(':').map(Number);
+            const ns = s + 1;
+            const nm = m + Math.floor(ns / 60);
+            const nh = h + Math.floor(nm / 60);
+            return `${nh.toString().padStart(2,'0')}:${(nm%60).toString().padStart(2,'0')}:${(ns%60).toString().padStart(2,'0')}`;
+          });
+        }, 1000);
+        return () => clearInterval(interval);
+      }, []);
+
+      return (
+        <div className="max-w-7xl mx-auto">
+          <Header />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div>
+              <h2 className="text-2xl font-bold mb-6 text-gray-800">بيانات المريض الأساسية</h2>
+              <PatientVitals />
+              <TherapistNotes />
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold mb-6 text-gray-800">بيانات الجلسة اللحظية</h2>
+              <SessionTimer time={sessionTime} />
+              <VREnvironment />
+              <EngagementChart />
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold mb-6 text-gray-800">بيانات الرضا والمقارنة</h2>
+              <BreakCounter />
+              <SessionFeedback />
+              <RoomUsage />
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
