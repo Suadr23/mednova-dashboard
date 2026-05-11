@@ -1,28 +1,23 @@
-export const dashboardData = {
-  patient: "أحمد محمد",
-  vitals: {
-    heartRate: 72,
-    breathing: 16
-  },
-  wellness: {
-    pain: 3,
-    comfort: 8
-  },
-  session: {
-    duration: "45 دقيقة",
-    stops: 2,
-    engagement: 75,
-    satisfaction: 4.5
-  },
-  painChart: [
-    { time: "0min", pain: 5, anxiety: 4 },
-    { time: "15min", pain: 3, anxiety: 3 },
-    { time: "30min", pain: 2, anxiety: 2 },
-    { time: "45min", pain: 1, anxiety: 1 }
+export const gameData = {
+  sortingAccuracy: 93, // %
+  cognitiveSpeedAvg: 1.2, // seconds per item
+  totalItemsCollected: 128,
+  correct_sorts: 120,
+  wrong_sorts: 8,
+  avgReactionTime: 350, // ms
+  speedTrend: [
+    { session: 'ج1', speed: 1.8 },
+    { session: 'ج2', speed: 1.5 },
+    { session: 'ج3', speed: 1.3 },
+    { session: 'ج4', speed: 1.2 },
+    { session: 'ج5', speed: 1.1 },
   ],
-  interactionChart: [
-    { time: "الجلسة 1", value: 60 },
-    { time: "الجلسة 2", value: 75 },
-    { time: "الجلسة 3", value: 82 }
-  ]
+  itemsTrend: [
+    { session: 'ج1', items: 20 },
+    { session: 'ج2', items: 25 },
+    { session: 'ج3', items: 28 },
+    { session: 'ج4', items: 30 },
+    { session: 'ج5', items: 25 },
+  ],
+  aiInsight: 'Excellent color sorting accuracy! Reaction time improving. Continue focusing on speed.',
 };

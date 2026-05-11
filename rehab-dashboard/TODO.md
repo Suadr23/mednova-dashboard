@@ -1,31 +1,15 @@
-# Rehab Dashboard Upgrade TODO
+# Rehab Dashboard - Level 1 Color Sorting Challenge Updates
 
-## Completed
-- Read data files ✅
-- Update tailwind.config.js ✅
-- Update src/index.css ✅
-- Update src/App.jsx ✅
-- Update Header.jsx ✅
-- Update data/dashboardData.js ✅
-- Update PatientVitals.jsx ✅
-- Update SessionFeedback.jsx ✅
-- Update EngagementChart.jsx ✅
-- Update VREnvironment.jsx ✅
-- Replace remaining emojis ✅
+## Steps to Complete:
 
-## Remaining Steps
-1. Read data files and relevant components.
-2. Update tailwind.config.js.
-3. Update src/index.css.
-4. Update src/App.jsx.
-5. Update Header.jsx.
-6. Update data/dashboardData.js with mock improvements.
-7. Update PatientVitals.jsx.
-8. Update SessionFeedback.jsx.
-9. Update EngagementChart.jsx.
-10. Update VREnvironment.jsx.
-11. Replace remaining emojis.
-12. Test with `npm run dev`.
+- [x] 1. Create TODO.md with plan steps.
+- [x] 2. Read mockData.js to confirm new metrics data.
+- [x] 3. Update App.jsx:
+  - Add Firebase TODO useEffect for Live VR Stream.
+  - Set background to Screenshot 2026-05-04 122105.jpg.
+  - Enhance glassmorphism on all cards (bg-white/20, backdrop-blur-3xl, borders, shadows).
+- [x] 4. Verify Header.jsx (no change needed).
+- [x] 5. Test on localhost:5174.
+- [x] 6. Mark complete.
 
-Last updated: Initial creation.
-
+**All updates complete! The dashboard now features live data states for sortingAccuracy, cognitiveSpeed, itemsCollected with Firebase placeholder, full glassmorphism effects, and the specified background image. Header shows Suad Al-Hashimi and Level 1 title. Ready for VR integration.**

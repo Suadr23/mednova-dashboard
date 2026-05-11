@@ -1,7 +1,12 @@
 export default function Header() {
   return (
-    <div className="bg-gradient-to-r from-[#0A6B53] to-emerald text-white p-6 md:p-8 text-center rounded-3xl shadow-[0_20px_40px_rgba(10,107,83,0.3)] mb-6 md:mb-8 font-arabic text-xl md:text-2xl font-bold max-w-4xl mx-auto">
-      غرفة التحكم الذكية: مراقبة الجلسة اللحظية - المريض: أحمد
+    <div className="bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 text-white p-6 md:p-8 text-center rounded-3xl shadow-[0_20px_60px_rgba(168,85,247,0.4)] mb-6 md:mb-8 font-arabic text-xl md:text-2xl font-bold max-w-4xl mx-auto relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 to-orange-400/20 animate-pulse"></div>
+      <div className="relative z-10 flex flex-col items-center gap-2">
+        <div className="text-3xl md:text-4xl font-black bg-gradient-to-r from-white to-gray-200 bg-clip-text text-transparent drop-shadow-2xl">Live Session Monitoring</div>
+        <div className="text-2xl md:text-3xl">Level 1</div>
+        <div className="text-xl md:text-2xl flex items-center gap-2">Suad Al-Hashimi 👤</div>
+      </div>
     </div>
   );
 }
